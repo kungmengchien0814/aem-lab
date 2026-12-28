@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>AEM 虛擬實驗室</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="用 3D 一步一步走完 AEM（陰離子交換膜）水電解單電池實驗。12 關照實際流程排：安全、配藥、活化、組裝、鎖螺絲、接管、開機、測漏升溫、定電流、停機。另有速查表、計算機和出狀況怎麼辦。">
+<meta name="theme-color" content="#2246c2" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#152766" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="favicon.svg?v=20261228" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://kungmengchien.uk/aem-lab/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="AEM 虛擬實驗室">
+<meta property="og:description" content="12 關 3D 教學闖關，從配藥、組裝做到通電和停機，每一步都說明為什麼。學生整理的簡化模擬，第一次上機請跟著老師或學長。">
+<meta property="og:url" content="https://kungmengchien.uk/aem-lab/">
+<meta property="og:image" content="https://kungmengchien.uk/aem-lab/og.png?v=20261228">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css?v=20261228">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="p-felt" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#b4b1a5"/><path d="M-2 5 9 1M3 12 20 6M-1 17 8 13M6 20 13 8M12 19 19 15M2 9 6-2M12 4 16-2" stroke="#8a8779" stroke-width="1.400"/><path d="M0 12 14 17M7 6 18 11M1 2 5 7" stroke="#dedbd0" stroke-width="1.300"/></pattern>
+  <pattern id="p-paper" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#2c303a"/><path d="M-1 4 17 9M2 15 12-1M6 17 17 13" stroke="#4d5362" stroke-width="1"/><path d="M0 11 8 16M9 2 16 4" stroke="#6b7183" stroke-width=".8"/></pattern>
+</defs></svg>
+
+<main>
+<p id="load">3D 實驗室載入中…</p>
+<div id="home" hidden>
+  <section id="map3" class="map3" hidden><div class="stick"><div class="hud"><div><h1>AEM 虛擬實驗室</h1><p id="sum3"></p></div><button type="button" id="totools">工具</button></div><div id="fcard"></div></div></section>
+  <section id="flat" hidden><div class="wrap top"><h1>AEM 虛擬實驗室</h1><p class="lead">這台裝置開不了 3D，所以闖關玩不了。下面的原理、速查表和計算機還是可以用。</p></div></section>
+  <section class="cellband"><div class="wrap hero"><div><h2>裡面在做什麼</h2><p class="lead">拉大電流，兩邊就冒泡。右邊陰極的氫氣，永遠是左邊陽極氧氣的兩倍。</p></div>
+    <div class="cellbox"><svg id="cell" viewBox="0 0 360 244" role="img" aria-label="單電池剖面：左邊陽極冒氧氣，右邊陰極冒氫氣，電流越大氣泡越多"></svg>
+      <label class="cellctl"><span>電流</span><input type="range" id="cell-i" min="0" max="25" step="0.25" value="12.5" aria-label="電流"><output id="cell-o"></output></label>
+      <p class="gas"><span><b id="cell-h"></b>mL/min 氫氣</span><span><b id="cell-x"></b>mL/min 氧氣</span></p></div>
+    <dl class="rx"><div><dt>陰極，產氫</dt><dd>4H₂O + 4e⁻ → 2H₂ + 4OH⁻</dd></div><div><dt>陽極，產氧</dt><dd>4OH⁻ → O₂ + 2H₂O + 4e⁻</dd></div><p>OH⁻ 從陰極穿過膜走到陽極。陰極不供液，它需要的水是從陽極那一側穿過膜過來的。</p></dl></div></section>
+  <section class="tools"><div class="wrap"><h2>隨時能查</h2><ul id="tools"></ul></div></section>
+</div>
+<div id="view" hidden></div>
+</main>
+<footer><p id="foot">整理：龔孟謙（勤益科大學生）。這是簡化的模擬，用來認識流程，不能取代實際操作訓練；第一次上機請跟著老師或學長。</p></footer>
+
+<script src="data.js?v=20261228"></script>
+<script src="core.js?v=20261228"></script>
+<script src="art.js?v=20261228"></script>
+<script src="levels/shared.js?v=20261228"></script>
+<script src="levels/00-safe.js?v=20261228"></script>
+<script src="levels/01-tour.js?v=20261228"></script>
+<script src="levels/02-mix.js?v=20261228"></script>
+<script src="levels/03-soak.js?v=20261228"></script>
+<script src="levels/04-gasket.js?v=20261228"></script>
+<script src="levels/05-stack.js?v=20261228"></script>
+<script src="levels/06-bolt.js?v=20261228"></script>
+<script src="levels/07-pipe.js?v=20261228"></script>
+<script src="levels/08-boot.js?v=20261228"></script>
+<script src="levels/09-leak.js?v=20261228"></script>
+<script src="levels/10-run.js?v=20261228"></script>
+<script src="levels/11-stop.js?v=20261228"></script>
+<script src="tools.js?v=20261228"></script>
+<script src="fix.js?v=20261228"></script>
+<script src="home.js?v=20261228"></script>
+<script type="module" src="main.js?v=20261228"></script>
+</body>
+</html>
